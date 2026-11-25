@@ -1,14 +1,14 @@
 class LRUCache {
 
 
-    int capacity; 
+    int capacity;
     HashMap<Integer, LinkNode> map;
     LinkNode headLRU;
     LinkNode tailMRU;
 
     private class LinkNode {
         int key;
-        int val;
+        int val; 
         LinkNode prev;
         LinkNode next;
 
@@ -16,6 +16,7 @@ class LRUCache {
             this.key = key;
             this.val = val;
         }
+
     }
 
     public LRUCache(int capacity) {
@@ -34,7 +35,6 @@ class LRUCache {
         LinkNode dummy = map.get(key);
         updateCache(dummy);
         return dummy.val;
-        
     }
     
     public void put(int key, int value) {
@@ -50,8 +50,8 @@ class LRUCache {
             remove(lru);
         }
         LinkNode dummy = new LinkNode(key, value);
-        insertMRU(dummy);
         map.put(key, dummy);
+        insertMRU(dummy);
     }
 
     private void remove(LinkNode dummy) {
