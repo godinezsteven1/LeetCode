@@ -1,39 +1,62 @@
 class LRUCache {
 
+    /**
+    
+    constraints: 
+    key val are numbers 
+    biggest and smallest number: 
+    Constant time complexity (get and put)
+    biggest smallest capacity 
+    
+
+    hashMap(key, LinkNode(key, val, prev next))
+    get put will be O(1) 
+
+    doubly linked list 
+    head lru 
+    tail mru 
+
+    update linkNode (removal, put at head, put at tail )
+
+    tail and head sentinel nodes the real tail tail.prev, head: head.next: for universal remove 
+     */
+
+
+    private class LinkNode {
+        int key;
+        int val;
+        LinkNode next; 
+        LinkNode prev; 
+
+        private LinkNode(int key, int val) {
+            this.key = key;
+            this.val = val;
+        }
+    }
 
     int capacity;
     HashMap<Integer, LinkNode> map;
     LinkNode headLRU;
     LinkNode tailMRU;
 
-    private class LinkNode {
-        int key;
-        int val; 
-        LinkNode prev;
-        LinkNode next;
-
-        LinkNode(int key, int val) {
-            this.key = key;
-            this.val = val;
-        }
-
-    }
 
     public LRUCache(int capacity) {
         this.capacity = capacity;
-        this.map = new HashMap<>(capacity);
+        this.map = new HashMap(capacity);
         this.headLRU = new LinkNode(0,0);
         this.tailMRU = new LinkNode(0,0);
         headLRU.next = tailMRU;
-        tailMRU.prev = headLRU;
+        tailMRU.prev = headLRU; 
     }
     
+    // Return the value of the key if the key exists, otherwise return -1.
     public int get(int key) {
         if (!map.containsKey(key)) {
-            return -1;
+            return -1; 
         }
         LinkNode dummy = map.get(key);
-        updateCache(dummy);
+        // update the cache aka our DLL 
+        updateCache(dummy); // removal of dummy from wherever its at and re insert 
         return dummy.val;
     }
     
@@ -45,7 +68,8 @@ class LRUCache {
             return;
         }
         if (map.size() == capacity) {
-            LinkNode lru = headLRU.next;
+            // removal of lru 
+            LinkNode lru = headLRU.next; 
             map.remove(lru.key);
             remove(lru);
         }
@@ -54,16 +78,21 @@ class LRUCache {
         insertMRU(dummy);
     }
 
+
     private void remove(LinkNode dummy) {
+        // [dummy.prev] <- [dummy] -> [dummy.next]
+        //  ^---------------------------^ next 
         dummy.prev.next = dummy.next;
         dummy.next.prev = dummy.prev;
     }
 
     private void insertMRU(LinkNode dummy) {
+        // [] <-> [tail.prev] <       [tail]
+        //               ^-> [dummy] <--^
         tailMRU.prev.next = dummy;
         dummy.prev = tailMRU.prev;
-        dummy.next = tailMRU;
         tailMRU.prev = dummy;
+        dummy.next = tailMRU;
     }
 
     private void updateCache(LinkNode dummy) {
