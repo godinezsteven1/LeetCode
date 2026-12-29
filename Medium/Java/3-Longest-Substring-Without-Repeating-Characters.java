@@ -1,48 +1,55 @@
 class Solution {
+
     /**
+    
     constraints: 
-        english letter string 
-        longest string i can expect? 
-        shortest string i can expect? 
-        non empty string or do i check for that instance. 
+        s ever be emtpy?
+        numbers? special char? letters? 
+        shortest and longest string given?
     
     naive: 
-        brute force approach where at the current letter we are going to check forward and see if those violate our LSWRC rules. running max 
+        s = "abcabcbb"
+    
+        brute force 'a' is there another a? where is other a? get length between a's and you know answer so far cant be bigger then that * every letter of s 
     
     optimal: 
-        sliding window 
+        sliding window with hashset 
     
-        int left = 0;
-        int max = 0;
+       int max = 0;
+       int left = 0; 
     
+       HashSet<Character> seen = new HashSet<>();
     
-        HashSet<Character> seen = new HashSet<>();
-        for(int right = 0; right < s.length(); right++) {
+       for(int right = 0; right < s.length(); right++) {
             while (seen.contains(s.charAt(right))) {
                 seen.remove(s.charAt(left));
                 left++;
             }
             seen.add(s.charAt(right));
-            max = Math.max(max, right - left + 1); // 3
-        }
+            max = Math.max(max, right - left + 1);
+       }
+    
+       return max; 
+        
     
     
-    
-    
-    */
+     */
     public int lengthOfLongestSubstring(String s) {
-        int left = 0;
         int max = 0;
+        int left = 0;
 
         HashSet<Character> seen = new HashSet<>();
+
         for (int right = 0; right < s.length(); right++) {
             while (seen.contains(s.charAt(right))) {
                 seen.remove(s.charAt(left));
                 left++;
             }
             seen.add(s.charAt(right));
-            max = Math.max(max, right - left + 1); 
+            max = Math.max(max, right - left + 1);
         }
-        return max; 
+
+        return max;
+
     }
 }
