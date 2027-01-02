@@ -2,64 +2,61 @@ class Solution {
 
     /**
 
-    Input: strs = ["eat","tea","tan","ate","nat","bat"]
-
-    Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
-
     constraints: 
-        emtpy strs? 
-        smallest and largest strs.length 
-        smallest and largest strs[0].length 
-        smallest and largest char word? 
-        will strs always be english lower case alphabetical char and words 
+        strs.length < 1? 
+        strs[i] = actual english word? santize inputs non english lexis stuff /?Z!@#() upper lowercase? 
 
-    naive: 
-        Input: strs = ["eat","tea","tan","ate","nat","bat"]
-        Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+    naive; 
+        ["eat","tea","tan","ate","nat","bat"]
+        strs[i] = create all possible combinations of strs[i]; and then we are going to run another check if thsoe combinations exist in input and if they do create them as a list and append them somewhere 
 
-        ultra brute froce 
-        for i 
-            for j 
-                find all combinations for word i, then check it against j  3_C_2
-    optimal: 
+        bring those appends together and solution created O(n^2)
 
-        Input: ["eat","tea","tan","ate","nat","bat"]
+    optimal; 
+        hasmap< alphabetic version, list of words that fall into said category > 
 
-        Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+        eat -> aet 
+        tea -> aet 
+        tan -> ant 
+        ate -> aet 
+        nat -> ant 
+        bat -> abt 
 
-        eat -> tea, ate 
+        [aet]={eat, tea, ate,}
+        [aet]={tan, nat}
+        [abt]={bat}
 
-        order it alphabetically 
+        HashMap<String, List<String>> map = new HashMap<>();
 
-        if we order everything 
-        ["aet","aet","ant","aet","ant","abt"]
-                sorted      list 
-        hash map <String, ArrayList<String>>
-
-        HashMap<String, ArrayList<<String>> map = new HashMap<>();
-        for(int i = 0; i < strs.lenght; i++) {
+        for(int i = 0; i < strs.length; i++) {
             char[] word = strs[i].toCharArray();
-            Arrays.sort(word);
+            Arrays.sort(word)
             String sorted = new String(word);
-            if (!map.containsKey(sorted)) {
-                map.put(sorted, new ArrayList<>());
+            if (!map.containskey(sorted)) {
+                map.put(sorted, new ArrayList<String>());
             }
             map.get(sorted).add(strs[i]);
         }
 
-    */
+        return new ArrayList<>(map.values());
+    
+    
+     */
     public List<List<String>> groupAnagrams(String[] strs) {
-        HashMap<String, ArrayList<String>> map = new HashMap<>();
+
+        HashMap<String, List<String>> map = new HashMap<>();
+
         for(int i = 0; i < strs.length; i++) {
             char[] word = strs[i].toCharArray();
             Arrays.sort(word);
             String sorted = new String(word);
             if (!map.containsKey(sorted)) {
-                map.put(sorted, new ArrayList<>());
+                map.put(sorted, new ArrayList<String>());
             }
             map.get(sorted).add(strs[i]);
         }
 
-        return new ArrayList<>(map.values());       
+        return new ArrayList<>(map.values());
+        
     }
 }
